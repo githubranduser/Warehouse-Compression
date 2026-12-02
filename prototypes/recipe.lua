@@ -1,38 +1,38 @@
 function createRecipe(name, logistic_type, size)
     local r = table.deepcopy(data.raw["recipe"]["steel-chest"])
     r.type = "recipe"
-    r.enabled = "false"
+    r.enabled = false
     if logistic_type == nil then
         r.name = name .. "-" .. size
-        r.result = name .. "-" .. size
+        r.results = {{type="item", name=name .. "-" .. size, amount=1}}
     else
         r.name = name .. "-" .. logistic_type .. "-" .. size
-        r.result = name .. "-" .. logistic_type .. "-" .. size
+        r.results = {{type="item", name=name .. "-" .. logistic_type .. "-" .. size, amount=1}}
     end
     if name == "warehouse" and logistic_type == nil then
         r.ingredients = {
-            { "steel-plate", 200 },
-            { "stone-brick", 40 },
-            { "iron-stick", 85 },
+            { type="item", name="steel-plate", amount=200 },
+            { type="item", name="stone-brick", amount=40 },
+            { type="item", name="iron-stick", amount=85 },
         }
     elseif name == "warehouse" and logistic_type ~= nil then
         r.ingredients = {
-            { "warehouse-" .. size, 1 },
-            { "logistic-chest-" .. logistic_type, 1 },
-            { "steel-plate", 10 },
-            { "iron-stick", 15 },
+            { type="item", name="warehouse-" .. size, amount=1 },
+            { type="item", name=logistic_type .. "-chest", amount=1 },
+            { type="item", name="steel-plate", amount=10 },
+            { type="item", name="iron-stick", amount=15 },
         }
     elseif name == "storehouse" and logistic_type == nil then
         r.ingredients = {
-            { "steel-plate", 50 },
-            { "stone-brick", 10 },
-            { "iron-stick", 16 },
+            { type="item", name="steel-plate", amount=50 },
+            { type="item", name="stone-brick", amount=10 },
+            { type="item", name="iron-stick", amount=16 },
         }
     elseif name == "storehouse" and logistic_type ~= nil then
         r.ingredients = {
-            { "storehouse-" .. size, 1 },
-            { "logistic-chest-" .. logistic_type, 1 },
-            { "iron-stick", 4 },
+            { type="item", name="storehouse-" .. size, amount=1 },
+            { type="item", name=logistic_type .. "-chest", amount=1 },
+            { type="item", name="iron-stick", amount=4 },
         }
     end
     return r
